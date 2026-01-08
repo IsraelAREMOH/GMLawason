@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { NavLink } from "react-router-dom";
 import { X } from "Lucide-react";
 
@@ -8,7 +8,7 @@ const Nav_DrawerMenu = ({ isOpen, onClose, navItems }) => {
       {isOpen && (
         <>
           {/* Overlay */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.5 }}
             exit={{ opacity: 0 }}
@@ -17,7 +17,7 @@ const Nav_DrawerMenu = ({ isOpen, onClose, navItems }) => {
           />
 
           {/* Drawer Panel */}
-          <motion.div
+          <Motion.div
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -55,7 +55,7 @@ const Nav_DrawerMenu = ({ isOpen, onClose, navItems }) => {
             </div>
 
             <p className="mt-6 text-sm text-center">8219358649</p>
-          </motion.div>
+          </Motion.div>
         </>
       )}
     </AnimatePresence>
