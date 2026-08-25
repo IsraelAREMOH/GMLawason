@@ -1,62 +1,77 @@
 import { useState } from "react";
 import { slides } from "../constants";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import "swiper/css/effect-fade";
 import Contact_FormSection from "./Contact_FormSection";
+import Button from "./ui/Button";
+import { X } from "lucide-react";
 
 const Herosection = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [active, setActive] = useState(0);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+
   return (
-    <section className="relative w-full mb-12">
+    <section className="relative w-full h-screen min-h-[640px] bg-ink overflow-hidden">
       <Swiper
-        style={{ height: "550px" }}
-        modules={[Autoplay, Navigation, Pagination]}
-        navigation
-        pagination={{ clickable: true }}
-        autoplay={{ delay: 5000, disableOnInteraction: false }}
+        modules={[Autoplay, EffectFade]}
+        effect="fade"
+        fadeEffect={{ crossFade: true }}
+        autoplay={{ delay: 6500, disableOnInteraction: false }}
+        onSlideChange={(swiper) => setActive(swiper.realIndex)}
         loop
-        className="w-full flex items-center justify-center"
+        className="w-full h-full"
       >
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
             <div
-              className="w-full h-full bg-cover bg-center flex items-center justify-center"
+              className="w-full h-full bg-cover bg-center"
               style={{ backgroundImage: `url(${slide.image})` }}
             >
-              <div className="bg-black bg-opacity-20 p-4 rounded-2xl text-white text-center max-w-5xl">
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl text-white text-center tracking-wide leading-tight">
-                  {slide.title}
-                </h1>
-                <p className="text-lg md:text-xl mb-6">{slide.subtitle}</p>
-                <button
-                  onClick={openModal}
-                  className="px-6 py-3 bg-[#19673B] hover:bg-[#f66304] text-white font-medium rounded-xl transition duration-300"
-                >
-                  Book A session
-                </button>
-              </div>
+              <div className="w-full h-full bg-gradient-to-t from-ink via-ink/20 to-ink/10" />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center px-4">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-lg relative transition duration-300 ease-in-out transform scale-95">
-            {/* Import and render your form component here */}
-            <Contact_FormSection />
 
+      <div className="absolute inset-x-0 bottom-0 z-10 pb-16 md:pb-20">
+        <div className="max-w-content mx-auto px-6 md:px-10 lg:px-16">
+          <h1 className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.95] text-paper max-w-4xl">
+            {slides[0].title}
+          </h1>
+
+          <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
+            <p className="text-paper/70 max-w-sm text-sm leading-relaxed">
+              {slides[0].subtitle}
+            </p>
+
+            <div className="flex items-center gap-8">
+              <span className="font-display text-paper/80 text-sm tabular-nums">
+                0{active + 1} <span className="text-paper/30">/ 0{slides.length}</span>
+              </span>
+              <Button variant="link" onClick={openModal} className="text-paper">
+                Book a Session
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 bg-ink/80 flex items-center justify-center px-4">
+          <div className="bg-paper w-full max-w-4xl max-h-[90vh] overflow-y-auto relative shadow-2xl">
             <button
               onClick={closeModal}
-              className="mt-6 px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg transition"
+              aria-label="Close"
+              className="absolute top-4 right-4 z-10 text-paper bg-ink/60 hover:bg-ink p-2"
             >
-              Close
+              <X size={18} />
             </button>
+            <Contact_FormSection />
           </div>
         </div>
       )}
@@ -65,29 +80,3 @@ const Herosection = () => {
 };
 
 export default Herosection;
-
-{
-  /**
-  <section className="w-full min-h-[550px] flex flex-col items-center justify-center px-4 py-16 sm:py-20 bg-[url('./assets/AAHT4mC.png')] bg-no-repeat bg-cover bg-center">
-      <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl text-white text-center tracking-wide leading-tight">
-        We Don’t Just Create -
-        <span className="block sm:inline bg-gradient-to-r from-[#19673B] to-emerald-700 text-transparent bg-clip-text">
-          We Tell Stories
-        </span>
-      </h1>
-      <p className="mt-6 sm:mt-10 text-base sm:text-lg lg:text-xl text-center text-white max-w-2xl sm:max-w-3xl lg:max-w-4xl">
-        At GM LAWASON STUDIOS, our passion is visual storytelling. From concept
-        to completion, we blend creativity and precision to craft visuals that
-        leave a lasting impression.
-      </p>
-      <div className="flex justify-center mt-8 sm:mt-10">
-        <a
-          href="#"
-          className="text-white bg-gradient-to-r from-green-900 to-[#19673b] py-2 sm:py-3 px-6 sm:px-8 rounded-md text-sm sm:text-base"
-        >
-          Contact Us
-        </a>
-      </div>
-    </section>
-  */
-}

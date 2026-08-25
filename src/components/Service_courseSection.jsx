@@ -1,160 +1,87 @@
 import { courses } from "../constants";
 import { Link } from "react-router-dom";
-import { HowItWorksStep } from "../constants/useable_Functions";
-import White_Underline from "../constants/White_Underline";
-import Green_Underline from "../constants/Green_Underline";
 import { motion } from "framer-motion";
-
-const getEntranceVariant = (index) => {
-  const directions = [
-    { x: -100, y: 0 }, // left
-    { x: 0, y: 100 }, // bottom
-    { x: 100, y: 0 }, // right
-  ];
-  const dir = directions[index % 3];
-
-  return {
-    hidden: { opacity: 0, ...dir },
-    visible: {
-      opacity: 1,
-      x: 0,
-      y: 0,
-      transition: { duration: 0.6, delay: index * 0.2, ease: "easeOut" },
-    },
-  };
-};
-
-// Hover animation
-const hoverEffect = {
-  whileHover: {
-    scale: 1.05,
-    y: -10,
-    boxShadow: "0 10px 20px rgba(0,0,0,0.2)",
-    transition: { type: "spring", stiffness: 300 },
-  },
-};
+import Container from "./ui/Container";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
 const Service_courseSection = () => {
   return (
-    <div className="bg-[#2A2727] text-[#F4F6FF] min-h-screen py-12 px-4">
-      <motion.div
-        className="text-center mb-10 px-4"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-3xl md:text-4xl font-semibold mb-2">
-          What we <span className="text-[#19673B]">Offer</span>
-        </h2>
-        <Green_Underline />
-        <p className="max-w-1xl mx-auto pt-4 text-[#F4F6FF] text-base md:text-lg">
-          Practical, creative training built for modern storytellers. Learn from
-          professionals, gain hands-on experience, and level up your craft in a
-          space that inspires growth.
-        </p>
-      </motion.div>
+    <section className="bg-ink py-24 md:py-32">
+      <Container>
+        <SectionHeading
+          tone="dark"
+          align="center"
+          eyebrow="Courses"
+          heading="What we offer"
+          body="Practical, creative training built for modern storytellers. Learn from professionals, gain hands-on experience, and level up your craft in a space that inspires growth."
+          className="mx-auto"
+        />
 
-      {/* Top 3 Courses */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-16 px-4">
-        {courses.slice(0, 3).map((course, index) => (
-          <motion.div
-            key={course.title}
-            className="bg-white text-gray-500 rounded-lg p-6 flex flex-col items-center"
-            variants={getEntranceVariant(index)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            {...hoverEffect}
-          >
-            <h3 className="text-lg text-center font-semibold mb-2">
-              {course.title}
-            </h3>
-            <img
-              src={course.image}
-              alt={course.title}
-              className="w-full h-64 object-cover rounded-md mb-4"
-            />
-            <p className="text-sm text-gray-700 mb-4">{course.description}</p>
-            <div className="flex text-[#F4F6FF] justify-center my-2">
-              <Link
-                to="/contact"
-                className="bg-gradient-to-r from-[#19673B] to-green-500 py-3 px-4 mx-3 mb-6 rounded-md"
-              >
-                Enroll Now
-              </Link>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Additional Courses */}
-      <div className="flex flex-col sm:flex-row justify-center max-w-6xl mx-auto p-6 gap-6">
-        {courses.slice(3).map((course, index) => (
-          <motion.div
-            key={course.title}
-            className="bg-white text-gray-500 rounded-lg p-6 flex flex-col justify-between w-full sm:w-[350px]"
-            variants={getEntranceVariant(index)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            {...hoverEffect}
-          >
-            <h3 className="text-lg text-center font-semibold mb-2">
-              {course.title}
-            </h3>
-            <img
-              src={course.image}
-              alt={course.title}
-              className="w-full h-64 object-cover rounded-md mb-4"
-            />
-            <p className="text-sm text-gray-700 mb-4">{course.description}</p>
-            <div className="flex text-[#F4F6FF] justify-center my-2">
-              <Link
-                to="/contact"
-                className="bg-gradient-to-r from-[#19673B] to-green-500 py-3 px-4 mx-3 rounded-md"
-              >
-                Enroll Now
-              </Link>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* How It Works Section */}
-      <motion.div
-        className="text-center px-4"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <h3 className="text-2xl md:text-3xl text-gray-400 font-semibold mb-2">
-          How it <span className="text-[#F4F6FF] inline-block">works</span>
-        </h3>
-        <White_Underline />
-
-        <div className="relative flex flex-col sm:flex-row justify-center items-center gap-10 my-10">
-          {[
-            "Choose your course",
-            "Attend On-site",
-            "Build Real Projects",
-            "Earn Certificate",
-          ].map((step, i) => (
-            <motion.div
-              key={i}
-              variants={getEntranceVariant(i)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              {...hoverEffect}
-            >
-              <HowItWorksStep number={String(i + 1)} text={step} />
-            </motion.div>
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-paper/10">
+          {courses.map((course, index) => (
+            <Reveal key={course.title} delay={index * 0.08} className="bg-ink">
+              <div className="group h-full flex flex-col">
+                <div className="overflow-hidden h-64">
+                  <img
+                    src={course.image}
+                    alt={course.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div className="p-6 flex-1 flex flex-col">
+                  <h3 className="font-display text-xl text-paper mb-2">
+                    {course.title}
+                  </h3>
+                  <p className="text-sm text-paper/60 leading-relaxed flex-1">
+                    {course.description}
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="mt-6 inline-flex text-sm text-ember border-b border-ember/40 w-fit hover:border-ember transition-colors"
+                  >
+                    Enroll Now
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
           ))}
         </div>
-      </motion.div>
-    </div>
+
+        <div className="mt-28 text-center">
+          <SectionHeading
+            tone="dark"
+            align="center"
+            eyebrow="Process"
+            heading="How it works"
+            className="mx-auto"
+          />
+
+          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            {[
+              "Choose your course",
+              "Attend on-site",
+              "Build real projects",
+              "Earn certificate",
+            ].map((step, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="flex flex-col items-center gap-4"
+              >
+                <span className="font-display text-2xl text-ember">
+                  0{i + 1}
+                </span>
+                <p className="text-sm text-paper/70">{step}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
   );
 };
 

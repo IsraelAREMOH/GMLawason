@@ -1,27 +1,18 @@
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  useLocation,
-} from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import ScrollToTop from "./components/ScrollToTop";
 import Home from "./container/Home/Home";
 import About from "./container/About/About";
 import Service from "./container/service/Service";
 import Project from "./container/project/Project";
 import Contact from "./container/contact/Contact";
 import PageFooter from "./components/PageFooter";
-import Brandsection from "./components/Brandsection";
-import Herosection from "./components/Herosection";
 
 const AppLayout = () => {
-  const location = useLocation();
-
   return (
     <>
+      <ScrollToTop />
       <Navbar />
-      {/* Conditionally render HeroSection */}
-      {location.pathname !== "/contact" && <Herosection />}
 
       <Routes>
         <Route index element={<Home />} />
@@ -32,7 +23,6 @@ const AppLayout = () => {
         <Route path="/contact" element={<Contact />} />
       </Routes>
 
-      <Brandsection />
       <PageFooter />
     </>
   );

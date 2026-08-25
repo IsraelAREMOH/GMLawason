@@ -1,11 +1,9 @@
-import { Link } from "react-router-dom";
+import Button from "./ui/Button";
 
-const ContactButton = () => {
-  return (
-    <button className="flex text-white  my-10 bg-[#19673B] hover:bg-green-700 px-5 py-2 rounded shadow">
-      <Link to="/contact">CONTACT US</Link>
-    </button>
-  );
-};
+const ContactButton = ({ className = "" }) => (
+  <Button to="/contact" variant="link" className={className}>
+    Contact Us
+  </Button>
+);
 
 export default ContactButton;

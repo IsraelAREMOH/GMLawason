@@ -1,54 +1,49 @@
 import PHOTO_11 from "../assets/PHOTO_11.jpg";
-import Green_Underline from "../constants/Green_Underline";
-import { Link } from "react-router-dom";
-import White_Underline from "../constants/White_Underline";
+import Reveal from "./ui/Reveal";
+import Button from "./ui/Button";
 
 const CardGreen = () => {
   return (
-    <div>
-      <section className="bg-white py-12 px-4 md:px-12 lg:px-24 space-y-16">
-        {/* Header */}
-        <h2 className="text-center text-xl md:text-2xl font-semibold text-gray-800">
-          People <span className="text-[#19673b] font-semibold">We Serve</span>
-        </h2>
+    <section className="bg-paper">
+      <div className="grid lg:grid-cols-2">
+        <Reveal direction="left" className="h-72 lg:h-auto">
+          <img
+            src={PHOTO_11}
+            alt="A photographer at work in the studio"
+            className="w-full h-full object-cover"
+          />
+        </Reveal>
 
-        {/* Top Section */}
-        <div className="relative flex flex-col lg:flex-row items-start lg:items-center justify-center lg:justify-start">
-          {/* Camera Image */}
-          <div className="relative w-full lg:w-[40%] min-w-[280px]">
-            <img
-              src={PHOTO_11}
-              alt="Camera"
-              className="w-full rounded-md shadow-md"
-            />
-          </div>
-
-          {/* Green Card */}
-          <div className="relative z-10 -mt-10 lg:-ml-16 bg-[#19673b] text-white p-6 md:p-8 rounded-md shadow-xl w-full max-w-md">
-            <p className="mb-4 text-sm leading-relaxed">
-              We’re here for the dreamers, the doers, and the storytellers.
-              Whether you're an independent creative, a brand, or a production
-              team — we provide the tools, space, and expertise to help you
-              shine.
+        <Reveal
+          direction="right"
+          className="bg-forest text-paper flex items-center"
+        >
+          <div className="p-10 md:p-16 max-w-xl">
+            <span className="text-xs font-semibold uppercase tracking-widest2 text-paper/70">
+              People We Serve
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl leading-tight mt-3">
+              We're here for the dreamers, the doers, and the storytellers.
+            </h2>
+            <p className="mt-6 text-paper/80 leading-relaxed">
+              Whether you're an independent creative, a brand, or a
+              production team, we provide the tools, space, and expertise to
+              help you shine — photographers &amp; filmmakers, content
+              creators &amp; influencers, agencies &amp; brands, musicians
+              &amp; podcasters, students &amp; educators in media.
             </p>
-            <p className="text-sm font-semibold mb-1">We Serve:</p>
-
-            <p className="text-sm mb-4 leading-relaxed">
-              Photographers & Filmmakers, Content Creators & Influencers,
-              Agencies & Brands, Musicians & Podcasters, Students & Educators in
-              Media.
-            </p>
-            <p className="text-sm mb-4">
+            <p className="mt-4 text-paper/80">
               Wherever you are in your creative journey, we meet you there.
             </p>
-            <button className="bg-[#F66304] hover:bg-[#19673B] transition px-4 py-2 rounded text-sm">
-              <Link to="/about">Discover More</Link>
-            </button>
+            <div className="mt-8">
+              <Button to="/about" variant="inverse">
+                Discover More
+              </Button>
+            </div>
           </div>
-          {/* Right Image <div className="w-full lg:w-1/3"> </div> */}
-        </div>
-      </section>
-    </div>
+        </Reveal>
+      </div>
+    </section>
   );
 };
 

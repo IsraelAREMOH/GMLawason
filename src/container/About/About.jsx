@@ -5,10 +5,16 @@ import About_ProductionSupport from "../../components/About_ProductionSupport";
 import TestimonialCard from "../../components/testimonialCard";
 import About_photoStudio from "../../components/About_photoStudio";
 import About_TrainingConsultation from "../../components/About_TrainingConsultation";
+import PageHeader from "../../components/ui/PageHeader";
 
 const About = () => {
   return (
-    <div className="max-w-7xl mx-auto pt-10 px-6">
+    <>
+      <PageHeader
+        heading="Passion, delivered in excellence."
+        background="particles"
+      />
+
       <About_photoStudio />
       <About_Podcast />
       <About_filmaking />
@@ -16,7 +22,7 @@ const About = () => {
       <About_ProductionSupport />
       <About_TrainingConsultation />
       <TestimonialCard />
-    </div>
+    </>
   );
 };
 

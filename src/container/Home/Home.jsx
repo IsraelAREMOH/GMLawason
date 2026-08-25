@@ -1,17 +1,25 @@
+import Herosection from "../../components/Herosection";
 import AboutUsSection from "../../components/AboutUsSection";
+import Statement from "../../components/Statement";
 import Service from "../../components/service";
-import CardGreen from "../../components/cardGreen";
+import FeaturedWork from "../../components/FeaturedWork";
+import Showreel from "../../components/Showreel";
+import CardGreen from "../../components/CardGreen";
 import TestimonialCard from "../../components/testimonialCard";
+import SelectedCredits from "../../components/SelectedCredits";
 
 const Home = () => {
   return (
     <>
-      <div className="max-w-7xl mx-auto px-6">
-        <AboutUsSection />
-        <Service />
-        <CardGreen />
-        <TestimonialCard />
-      </div>
+      <Herosection />
+      <AboutUsSection />
+      <Statement />
+      <Service />
+      <FeaturedWork />
+      <Showreel />
+      <CardGreen />
+      <TestimonialCard />
+      <SelectedCredits />
     </>
   );
 };

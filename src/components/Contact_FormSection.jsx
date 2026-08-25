@@ -1,6 +1,15 @@
-import { serviceIcons } from "../constants";
-import { MapPin, User, Phone, Mail, Building, ArrowDown } from "Lucide-react";
 import { useState } from "react";
+import { serviceIcons } from "../constants";
+import { MapPin, Phone, Mail } from "lucide-react";
+import Container from "./ui/Container";
+import SectionHeading from "./ui/SectionHeading";
+import Button from "./ui/Button";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/contact";
+
+const FIELD_CLASS =
+  "w-full p-3 border border-ink/15 bg-paper text-ink placeholder-ink/30 text-sm focus:outline-none focus:border-forest transition-colors";
+const LABEL_CLASS = "block mb-2 text-xs font-semibold uppercase tracking-widest2 text-ink/50";
 
 const Contact_FormSection = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +23,7 @@ const Contact_FormSection = () => {
 
   const [errors, setErrors] = useState([]);
   const [success, setSuccess] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -33,9 +43,10 @@ const Contact_FormSection = () => {
     e.preventDefault();
     setErrors([]);
     setSuccess("");
+    setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/contact", {
+      const response = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
@@ -44,13 +55,9 @@ const Contact_FormSection = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        if (data.errors) {
-          setErrors(data.errors);
-        } else {
-          setErrors([{ msg: data.message || "An error occurred" }]);
-        }
+        setErrors(data.errors || [{ msg: data.message || "An error occurred" }]);
       } else {
-        setSuccess("Message sent successfully!");
+        setSuccess("Message sent successfully! We'll be in touch shortly.");
         setFormData({
           name: "",
           email: "",
@@ -60,124 +67,118 @@ const Contact_FormSection = () => {
           message: "",
         });
       }
-    } catch (err) {
-      console.log(err);
+    } catch {
       setErrors([{ msg: "Something went wrong. Try again later." }]);
+    } finally {
+      setIsSubmitting(false);
     }
   };
-  return (
-    <div>
-      <div className="bg-[#2A2727] text-[#f4f6ff] min-h-screen px-4 py-8 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl font-bold">
-            Studio <span className="text-[#19673b]">Moments</span>
-          </h1>{" "}
-          <p className="mt-2 text-gray-400 text-sm sm:text-base">
-            Want to work with us?
-            <br />
-            We're always ready for the next big story. Let's collaborate.
-          </p>
-          <h3 className="mt-4 px-6 py-2 font-semibold text-[#19673b] text-sm sm:text-base">
-            Get in Touch
-          </h3>
-          <div className="flex mt-4 py-2 ">
-            <ArrowDown className="w-full h-11 text-[#f4f6ff]" />
-          </div>
-        </div>
 
-        <div className="max-w-5xl mx-auto grid gap-6 grid-cols-1 md:grid-cols-3 mb-10">
-          <div className="flex flex-col items-center bg-gray-800 p-6 rounded-lg text-center">
-            <MapPin className="w-6 h-6 text-[#19673b] mb-2" />
-            <h3 className="font-semibold text-lg mb-1">Visit Our Studio</h3>
-            <p className="text-gray-400 text-sm">
-              123 Creative Lane, PhotoCity
+  return (
+    <section className="bg-ink py-24 md:py-32">
+      <Container>
+        <SectionHeading
+          tone="dark"
+          align="center"
+          eyebrow="Get In Touch"
+          heading="Let's talk about your project"
+          body="We're always ready for the next big story. Fill out the form and we'll guide you through the next steps."
+          className="mx-auto"
+        />
+
+        <div className="mt-14 grid sm:grid-cols-3 gap-2 max-w-4xl mx-auto">
+          <div className="flex flex-col items-center gap-3 border border-paper/10 p-8 text-center">
+            <MapPin className="text-ember" size={22} strokeWidth={1.5} />
+            <h3 className="text-sm font-semibold text-paper">Visit Our Studio</h3>
+            <p className="text-paper/50 text-sm">
+              Xpress House, Off Otumba Jobi Fele Way, Alausa Ikeja, Lagos State
             </p>
           </div>
-          <div className="flex flex-col items-center bg-gray-800 p-6 rounded-lg text-center">
-            <Phone className="w-6 h-6 text-[#19673b] mb-2" />
-            <h3 className="font-semibold text-lg mb-1">Talk to a Specialist</h3>
-            <p className="text-gray-400 text-sm">+234 801 234 5678</p>
+          <div className="flex flex-col items-center gap-3 border border-paper/10 p-8 text-center">
+            <Phone className="text-ember" size={22} strokeWidth={1.5} />
+            <h3 className="text-sm font-semibold text-paper">Call Us</h3>
+            <a href="tel:+2348055603608" className="text-paper/50 text-sm hover:text-paper">
+              +234 805 5603 608
+            </a>
           </div>
-          <div className="flex flex-col items-center bg-gray-800 p-6 rounded-lg text-center">
-            <Mail className="w-6 h-6 text-[#19673b] mb-2" />
-            <h3 className="font-semibold text-lg mb-1">Email Studio Moments</h3>
-            <p className="text-gray-400 text-sm">contact@studiomoments.ng</p>
+          <div className="flex flex-col items-center gap-3 border border-paper/10 p-8 text-center">
+            <Mail className="text-ember" size={22} strokeWidth={1.5} />
+            <h3 className="text-sm font-semibold text-paper">Email Us</h3>
+            <a
+              href="mailto:GMLawasonstudios@gmail.com"
+              className="text-paper/50 text-sm hover:text-paper break-all"
+            >
+              GMLawasonstudios@gmail.com
+            </a>
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto bg-[#f4f6ff] text-gray-700 p-6 sm:p-10 rounded-lg shadow-lg">
-          <h2 className="text-xl sm:text-2xl font-semibold text-center mb-6">
-            Let’s Talk About Your Project
-          </h2>
-          <p className="text-center text-gray-400 mb-8 text-sm sm:text-base">
-            Get in touch with us today and let's discuss how we can make your
-            project unforgettable. Fill out the form, drop us a message and
-            we’ll guide you through the next steps!
-          </p>
-
-          <form
-            onSubmit={handleSubmit}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
-          >
-            <div className="relative">
-              <User className="absolute left-3 top-3.5 text-gray-400 w-5 h-5" />
+        <div className="mt-14 max-w-4xl mx-auto bg-paper p-8 sm:p-12">
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="name" className={LABEL_CLASS}>
+                Full Name *
+              </label>
               <input
                 type="text"
                 id="name"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Full Name"
                 required
-                className="pl-10 p-3 rounded text-gray-200 bg-gray-700 placeholder-gray-400 w-full text-sm sm:text-base"
+                className={FIELD_CLASS}
               />
             </div>
-            <div className="relative">
-              <Phone className="absolute left-3 top-3.5 text-gray-400 w-5 h-5" />
+            <div>
+              <label htmlFor="phone" className={LABEL_CLASS}>
+                Phone Number *
+              </label>
               <input
                 type="text"
                 id="phone"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="Phone Number"
                 required
-                className="pl-10 p-3 rounded text-gray-200 bg-gray-700 placeholder-gray-400 w-full text-sm sm:text-base"
+                className={FIELD_CLASS}
               />
             </div>
-            <div className="relative">
-              <Mail className="absolute left-3 top-3.5 text-gray-400 w-5 h-5" />
+            <div>
+              <label htmlFor="email" className={LABEL_CLASS}>
+                Email Address *
+              </label>
               <input
                 type="email"
+                id="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Email Address"
                 required
-                className="pl-10 p-3 rounded text-gray-200 bg-gray-700 placeholder-gray-400 w-full text-sm sm:text-base"
+                className={FIELD_CLASS}
               />
             </div>
-            <div className="relative">
-              <Building className="absolute left-3 top-3.5 text-gray-400 w-5 h-5" />
+            <div>
+              <label htmlFor="business" className={LABEL_CLASS}>
+                Business Name
+              </label>
               <input
                 type="text"
                 id="business"
                 name="business"
                 value={formData.business}
                 onChange={handleChange}
-                placeholder="Business Name"
-                className="pl-10 p-3 rounded text-gray-200 bg-gray-700 placeholder-gray-400 w-full text-sm sm:text-base"
-                required
+                className={FIELD_CLASS}
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block mb-2 font-medium text-sm sm:text-base">
-                Services (Click Me):
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+              <span className={LABEL_CLASS}>Services You're Interested In</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm mt-1">
                 {Object.keys(serviceIcons).map((service) => (
-                  <label key={service} className="flex items-center">
+                  <label
+                    key={service}
+                    className="flex items-center gap-2 text-ink/70 cursor-pointer"
+                  >
                     <input
                       type="checkbox"
                       id={`services-${service}`}
@@ -185,31 +186,44 @@ const Contact_FormSection = () => {
                       value={service}
                       checked={formData.services.includes(service)}
                       onChange={handleChange}
-                      className="mr-2"
+                      className="accent-forest"
                     />
-                    <span className="flex items-center flex-wrap">
-                      {serviceIcons[service]} {service}
-                    </span>
+                    {service}
                   </label>
                 ))}
               </div>
             </div>
 
-            <textarea
-              placeholder="Write us a message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              className="md:col-span-2 text-gray-200 p-4 rounded bg-gray-700 placeholder-gray-400 text-sm sm:text-base"
-              rows={5}
-              required
-            ></textarea>
-            <button className="md:col-span-2 mt-4 px-6 py-3 bg-[#19673B] hover:bg-green-600 text-white rounded w-full text-sm sm:text-base">
-              Submit
-            </button>
+            <div className="md:col-span-2">
+              <label htmlFor="message" className={LABEL_CLASS}>
+                Your Message *
+              </label>
+              <textarea
+                id="message"
+                placeholder="Tell us about your project"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                className={FIELD_CLASS}
+                rows={5}
+                required
+              ></textarea>
+            </div>
+
+            <div className="md:col-span-2">
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={isSubmitting}
+                className="w-full disabled:opacity-60"
+              >
+                {isSubmitting ? "Sending..." : "Submit"}
+              </Button>
+            </div>
+
             {errors.length > 0 && (
-              <div className="bg-red-100 text-red-700 p-2 rounded mb-4">
-                <ul>
+              <div className="md:col-span-2 bg-red-50 text-red-700 text-sm p-4">
+                <ul className="list-disc list-inside">
                   {errors.map((err, idx) => (
                     <li key={idx}>{err.msg}</li>
                   ))}
@@ -218,14 +232,14 @@ const Contact_FormSection = () => {
             )}
 
             {success && (
-              <div className="bg-green-100 text-[#19673b] p-2 rounded mb-4">
+              <div className="md:col-span-2 bg-forest-50 text-forest-600 text-sm p-4">
                 {success}
               </div>
             )}
           </form>
         </div>
-      </div>
-    </div>
+      </Container>
+    </section>
   );
 };
 

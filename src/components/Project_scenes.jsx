@@ -1,39 +1,33 @@
 import { videoFiles } from "../constants";
-import Green_Underline from "../constants/Green_Underline";
+import Container from "./ui/Container";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
 const Project_scenes = () => {
   return (
-    <div>
-      {/* Training Section */}
-      <section className="bg-[#2a2727] text-gray-400 mt-8">
-        <div className="max-w-7xl px-4 py-16 text-center mb-6 mx-auto">
-          <h2 className="text-2xl sm:text-3xl mb-4 text-gray-500 font-bold">
-            Training <span className="text-[#19673B]">Moments</span>
-          </h2>
-          <Green_Underline />
-          <p className="text-center mb-10 mt-4 m-auto max-w-2xl">
-            From pre-production to final cut, we support creative teams with
-            technical expertise, crew, and infrastructure.
-          </p>
+    <section className="bg-ink py-24 md:py-32">
+      <Container>
+        <SectionHeading
+          tone="dark"
+          align="center"
+          eyebrow="Gallery"
+          heading="Training Moments"
+          className="mx-auto"
+        />
 
-          <div className="mt-8 grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {videoFiles.map((src, index) => (
-              <video
-                key={index}
-                className="w-full h-48 object-cover rounded-lg shadow-md"
-                controls
-                preload="metadata"
-              >
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          {videoFiles.map((src, index) => (
+            <Reveal key={index} delay={index * 0.08}>
+              <video className="w-full h-56 object-cover" controls preload="metadata">
                 <source src={src} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
-      </section>
-    </div>
+      </Container>
+    </section>
   );
 };
-console.log("Video sources:", videoFiles);
 
 export default Project_scenes;

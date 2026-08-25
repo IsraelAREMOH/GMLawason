@@ -1,7 +1,6 @@
 import wifey from "../assets/wifey.jpg";
 import ose from "../assets/ose.jpg";
 import jenny from "../assets/jenny.jpg";
-import camera from "../assets/camera.jpg";
 import PHOTO_3 from "../assets/PHOTO_3.jpg";
 import PHOTO_28 from "../assets/PHOTO_28.jpg";
 import PHOTO_30 from "../assets/PHOTO_30.jpg";
@@ -39,7 +38,7 @@ import {
   GraduationCap,
   Globe,
   Star,
-} from "Lucide-react";
+} from "lucide-react";
 
 export const navItems = [
   { label: "Home", href: "/" },
@@ -51,7 +50,7 @@ export const navItems = [
 
 export const services = [
   {
-    title: "Photography Master Class",
+    title: "Photography",
     description:
       "Learn how to capture lighting, moments, angles, and editing techniques to bring your creative vision to life.",
     image: PHOTO_31,
@@ -63,22 +62,16 @@ export const services = [
     image: PHOTO_16,
   },
   {
-    title: "Podcast Creation",
+    title: "Podcast Production",
     description:
       "Discover how to record, create, edit, and market professional podcasts, turning ideas into sound that speaks.",
     image: PHOTO_33,
   },
   {
-    title: "Photography Master Class",
+    title: "Studio Lighting",
     description:
-      "Learn how to capture lighting, moments, angles, and editing techniques to bring your creative vision to life.",
-    image: wifey,
-  },
-  {
-    title: "Film Making & Editing",
-    description:
-      "Dive into the filmmaking process, covering scripting, directing, shooting, and post-production editing mastery.",
-    image: camera,
+      "Professional-grade lighting setups that shape mood, sculpt shadow, and give every scene a cinematic finish.",
+    image: studio_light,
   },
 ];
 
@@ -163,11 +156,11 @@ export const TrainingTestimonial = [
 
 export const videoFiles = [
   "/videos/Video5.mp4",
-  "/videos/Video8.mp4",
+  "/videos/Video1.mp4",
   "/videos/Video6.mp4",
   "/videos/Video7.mp4",
   "/videos/Video4.mp4",
-  "/videos/Video8.mp4",
+  "/videos/Video2.mp4",
 ];
 export const videoFiles2 = [
   "/videos/Video1.mp4",

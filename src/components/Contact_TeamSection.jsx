@@ -1,45 +1,47 @@
 import { team } from "../constants";
-import Green_Underline from "../constants/Green_Underline";
+import Container from "./ui/Container";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
+
+const TeamFrame = ({ member, delay = 0 }) => (
+  <Reveal delay={delay} className="group relative overflow-hidden bg-ink aspect-square">
+    <img
+      src={member.image}
+      alt={member.name}
+      className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-[1.04] transition-all duration-700 ease-out"
+    />
+    <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500" />
+
+    <div className="absolute bottom-0 left-0 p-4 md:p-6">
+      <h3 className="font-display text-lg md:text-xl text-paper translate-y-1 group-hover:translate-y-0 transition-transform duration-500">
+        {member.name}
+      </h3>
+      <p className="text-xs md:text-sm text-paper/60 md:text-paper/0 md:group-hover:text-paper/60 max-h-6 md:max-h-0 md:group-hover:max-h-6 transition-all duration-500 mt-1">
+        {member.role}
+      </p>
+    </div>
+  </Reveal>
+);
 
 const Contact_TeamSection = () => {
   return (
-    <div>
-      <section className="bg-white py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-500">
-            The <span className="text-gray-400">passionate</span>{" "}
-            <span className="text-[#19673b]">Team</span>
-          </h2>
-          <Green_Underline />
-          <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-            We’re a collective of passionate visual storytellers –
-            photographers, filmmakers, editors, strategists, and creatives – all
-            driven by the same mission: to tell bold, beautiful stories with
-            heart and purpose.
-          </p>
-        </div>
+    <section className="bg-paper py-24 md:py-32">
+      <Container>
+        <SectionHeading
+          align="center"
+          eyebrow="Our People"
+          heading="The passionate team"
+          body="We're a collective of passionate visual storytellers — photographers, filmmakers, editors, strategists, and creatives — all driven by the same mission: to tell bold, beautiful stories with heart and purpose."
+          className="mx-auto"
+        />
 
-        {/* Responsive fixed-width 3-column grid */}
-        <div className="mt-12 flex flex-wrap justify-center gap-8 max-w-[740px] mx-auto">
+        <div className="mt-16 grid grid-cols-2 md:grid-cols-3 gap-px bg-ink/10">
           {team.map((member, index) => (
-            <div
-              key={index}
-              className="bg-black w-[220px] rounded-2xl shadow-lg p-4 text-left transition-transform hover:scale-105"
-            >
-              <img
-                src={member.image}
-                alt={member.name}
-                className="w-full h-60 object-cover mb-4"
-              />
-              <h3 className="text-lg font-semibold text-gray-800">
-                {member.name}
-              </h3>
-              <p className="text-sm text-gray-600">{member.role}</p>
-            </div>
+            <TeamFrame key={member.name} member={member} delay={index * 0.06} />
           ))}
         </div>
-      </section>
-    </div>
+      </Container>
+    </section>
   );
 };
 

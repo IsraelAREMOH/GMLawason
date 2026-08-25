@@ -1,28 +1,46 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Logo from "../assets/Logo.png";
 import { navItems } from "../constants";
-import { Menu } from "Lucide-react";
+import { Menu } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import Nav_DrawerMenu from "./Nav_DrawerMenu";
+import Container from "./ui/Container";
+import Button from "./ui/Button";
 
 const Navbar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const threshold = () => window.innerHeight * 0.6;
+    const onScroll = () => setScrolled(window.scrollY > threshold());
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [location.pathname]);
 
   const getNavLinkClass = ({ isActive }) =>
-    isActive
-      ? "text-emerald-500 font-semibold border-b-2 border-emerald-500 pb-1"
-      : "hover:text-emerald-500";
-  return (
-    <nav className="sticky top-0 z-50 py-3 backdrop-blur-lg border-b border-neutral-700/80">
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <div className="flex items-center flex-shrink-0">
-            <img src={Logo} alt="Logo" className="h-12 w-auto mr-2" />
-          </div>
+    `text-sm tracking-wide transition-colors duration-300 pb-1 border-b ${
+      isActive
+        ? "text-ember border-ember"
+        : "text-paper/80 border-transparent hover:text-paper"
+    }`;
 
-          {/* Desktop Nav Links */}
-          <ul className="hidden lg:flex ml-10 space-x-10">
+  return (
+    <nav
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-500 ${
+        scrolled ? "bg-ink shadow-[0_1px_0_0_rgba(250,246,238,0.08)]" : "bg-gradient-to-b from-ink/70 to-transparent"
+      }`}
+    >
+      <Container>
+        <div className="flex justify-between items-center py-4">
+          <NavLink to="/" className="flex items-center flex-shrink-0">
+            <img src={Logo} alt="GM Lawason Studios" className="h-9 w-auto" />
+          </NavLink>
+
+          <ul className="hidden lg:flex items-center gap-10">
             {navItems.map((item, index) => (
               <li key={index}>
                 <NavLink className={getNavLinkClass} to={item.href}>
@@ -32,38 +50,27 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Desktop CTA Button */}
-          <div className="hidden lg:flex items-center space-x-6">
-            <NavLink
-              to="/contact"
-              className={({ isActive }) =>
-                isActive
-                  ? "py-2 px-4 rounded-md bg-gradient-to-r from-[#19673B] to-emerald-600 text-white"
-                  : "py-2 px-4 rounded-md bg-gradient-to-r from-[#19673B] to-green-600 text-white"
-              }
-            >
-              CONTACT US
-            </NavLink>
+          <div className="hidden lg:flex items-center">
+            <Button to="/contact" variant="primary" className="!py-2.5 !px-6">
+              Contact Us
+            </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center">
-            <button
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Toggle Mobile Menu"
-              className="text-white focus:outline-none"
-            >
-              <Menu size={24} className="text-[#2a2727]" />
-            </button>
-          </div>
+          <button
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open menu"
+            className="lg:hidden text-paper"
+          >
+            <Menu size={24} />
+          </button>
         </div>
-        {/* DrawerMenu Component */}
-        <Nav_DrawerMenu
-          isOpen={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          navItems={navItems}
-        />
-      </div>
+      </Container>
+
+      <Nav_DrawerMenu
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        navItems={navItems}
+      />
     </nav>
   );
 };

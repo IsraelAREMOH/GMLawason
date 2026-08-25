@@ -1,114 +1,83 @@
+import { useState } from "react";
 import { services } from "../constants";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import { motion } from "framer-motion";
+import Container from "./ui/Container";
+import SectionHeading from "./ui/SectionHeading";
 
 const Service = () => {
+  const [active, setActive] = useState(0);
+  const current = services[active];
+
   return (
-    <div>
-      <section className="bg-gray-900 text-white text-center py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-2xl font-semibold">
-            What we <span className="text-[#F66304]">Offer</span>
-            <div className="flex justify-center mt-2">
-              <div className="relative w-20 h-1 bg-[#f66304] rounded-full">
-                <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#f66304] rounded-full"></div>
-                <div className="absolute -right-1 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#f66304] rounded-full"></div>
-              </div>
-            </div>
-          </h2>
-          <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
-            At GM LAWSON STUDIOS, your vision is our canvas, and we are
-            committed to making every project an unforgettable masterpiece
-          </p>
+    <section className="bg-ink py-24 md:py-32 overflow-hidden">
+      <Container>
+        <SectionHeading
+          tone="dark"
+          eyebrow="Capabilities"
+          heading="What we offer"
+          body="At GM Lawason Studios, your vision is our canvas — we're committed to making every project an unforgettable masterpiece."
+        />
 
-          {/* Swiper */}
-          <div className="mt-12">
-            <Swiper
-              modules={[Navigation, Pagination, Autoplay]}
-              spaceBetween={30}
-              slidesPerView={1}
-              navigation={{ nextEl: ".custom-next", prevEl: ".custom-prev" }}
-              pagination={{ clickable: true }}
-              autoplay={{ delay: 3000, disableOnInteraction: false }}
-              breakpoints={{
-                768: {
-                  slidesPerView: 2,
-                },
-                1024: {
-                  slidesPerView: 3,
-                },
-              }}
-            >
-              <div className="custom-next text-[#19673b] absolute right-2 top-1/2 z-10 cursor-pointer">
-                ▶
-              </div>
-              <div className="custom-prev text-[#19673b] absolute left-2 top-1/2 z-10 cursor-pointer">
-                ◀
-              </div>
-              {services.map((service, index) => (
-                <SwiperSlide key={index}>
-                  <motion.div
-                    className="h-full flex"
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    viewport={{ once: true }}
+        <div className="mt-16 grid lg:grid-cols-2 gap-x-16">
+          <ul className="border-t border-paper/10">
+            {services.map((service, index) => (
+              <li
+                key={service.title}
+                onMouseEnter={() => setActive(index)}
+                className="border-b border-paper/10"
+              >
+                <div className="flex items-center gap-6 py-7 cursor-default lg:hidden">
+                  <img
+                    src={service.image}
+                    alt=""
+                    className="w-16 h-16 object-cover flex-shrink-0"
+                  />
+                  <div>
+                    <h3 className="font-display text-2xl text-paper">{service.title}</h3>
+                    <p className="mt-1 text-sm text-paper/60 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="hidden lg:flex items-baseline gap-6 py-7 cursor-default">
+                  <span
+                    className={`font-display text-sm transition-colors duration-300 ${
+                      active === index ? "text-ember" : "text-paper/30"
+                    }`}
                   >
-                    <div className="bg-white text-gray-800 rounded-2xl shadow-lg p-6 flex flex-col md:flex-row items-center h-full w-full">
-                      {/* Text Section */}
-                      <div className="w-full md:w-2/3 md:pr-4 flex flex-col justify-between h-full">
-                        <div>
-                          <h3 className="text-sm font-semibold mb-2 text-center md:text-left">
-                            {service.title}
-                          </h3>
-                          <p className="text-sm text-gray-600 text-left">
-                            {service.description}
-                          </p>
-                        </div>
-                        <svg
-                          className="mt-4"
-                          width="80"
-                          height="12"
-                          viewBox="0 0 80 12"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M2 6C15 2 30 10 45 8C60 6 75 2 78 2"
-                            stroke="#f97316"
-                            strokeWidth="4"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                      </div>
+                    0{index + 1}
+                  </span>
+                  <h3
+                    className={`font-display text-3xl md:text-4xl transition-colors duration-300 ${
+                      active === index ? "text-paper" : "text-paper/40"
+                    }`}
+                  >
+                    {service.title}
+                  </h3>
+                </div>
+              </li>
+            ))}
+          </ul>
 
-                      {/* Image Section */}
-                      <motion.div
-                        className="w-full md:w-1/3 mt-4 md:mt-0 flex justify-center"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5, delay: 0.4 }}
-                        viewport={{ once: true }}
-                      >
-                        <img
-                          src={service.image}
-                          alt={service.title}
-                          className="object-cover h-40 w-full rounded-lg"
-                        />
-                      </motion.div>
-                    </div>
-                  </motion.div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+          <div className="hidden lg:block relative h-full min-h-[420px] overflow-hidden">
+            {services.map((service, index) => (
+              <img
+                key={service.title}
+                src={service.image}
+                alt={service.title}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                  active === index ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/0 to-transparent" />
+            <p className="absolute bottom-0 left-0 p-8 text-paper/80 text-sm leading-relaxed max-w-sm">
+              {current.description}
+            </p>
           </div>
         </div>
-      </section>
-    </div>
+      </Container>
+    </section>
   );
 };
 

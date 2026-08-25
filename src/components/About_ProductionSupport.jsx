@@ -1,64 +1,48 @@
 import PHOTO_27 from "../assets/PHOTO_27.jpg";
-import { motion } from "framer-motion";
+import Container from "./ui/Container";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
+import ContactButton from "./contactButton";
 
 const About_ProductionSupport = () => {
   return (
-    <div>
-      <section className="flex flex-col lg:flex-row items-center justify-between gap-8 px-6 py-12 max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9 }}
-          viewport={{ once: true, amount: 0.3 }}
-          className="lg:w-1/2 space-y-6"
-        >
-          <h2 className="text-3xl text-gray-500 mb-2 font-bold">
-            Production support
-          </h2>
-          <p className="text-gray-500 mb-4">
-            Behind every successful production is a backbone of solid support —
-            and that’s exactly what we provide. From pre-production planning to
-            on-set execution and post-wrap logistics, GM LAWSON STUDIOS offers
-            hands-on support to bring your vision to life with efficiency and
-            excellence.
-          </p>
-          <p className="text-gray-500 mb-4">
-            Our team assists with everything from crew coordination and location
-            sourcing to equipment management, lighting setup, and sound design.
-            We act as an extension of your creative team, ensuring no detail is
-            overlooked and no moment is missed.
-          </p>
-          <p className="text-gray-500">
-            Whether you’re shooting a feature, a campaign, or a quick-turn
-            content series, we’re the reliable crew behind your crew — helping
-            your production run smoothly, professionally, and on time.
-          </p>
-          <button className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded shadow">
-            Contact Us
-          </button>
-        </motion.div>
-        <div className="md:w-1/2 ">
-          <div className="rounded-lg shadow-lg overflow-hidden">
-            <motion.img
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true, amount: 0.3 }}
+    <section className="bg-paper py-24 md:py-32">
+      <Container>
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <Reveal direction="left">
+            <SectionHeading eyebrow="Our Craft" heading="Production Support" />
+            <p className="mt-8 text-ink/70 leading-relaxed">
+              Behind every successful production is a backbone of solid
+              support — and that's exactly what we provide. From
+              pre-production planning to on-set execution and post-wrap
+              logistics, GM Lawason Studios offers hands-on support to bring
+              your vision to life with efficiency and excellence.
+            </p>
+            <p className="mt-5 text-ink/70 leading-relaxed">
+              Our team assists with everything from crew coordination and
+              location sourcing to equipment management, lighting setup, and
+              sound design — an extension of your creative team, ensuring no
+              detail is overlooked.
+            </p>
+            <p className="mt-5 text-ink/70 leading-relaxed">
+              Whether you're shooting a feature, a campaign, or a quick-turn
+              content series, we're the reliable crew behind your crew.
+            </p>
+            <div className="mt-8">
+              <ContactButton />
+            </div>
+          </Reveal>
+          <Reveal direction="right" className="flex flex-col">
+            <img
               src={PHOTO_27}
-              alt="Support"
-              className="w-full h-[450px] items-center object-cover"
+              alt="Production crew on set"
+              className="w-full h-[450px] object-cover"
             />
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true, amount: 0.3 }}
-              className="h-6 mt-2 bg-[#19763B] w-full"
-            ></motion.div>
-          </div>
+            <div className="h-2 mt-2 bg-forest w-full" />
+          </Reveal>
         </div>
-      </section>
-    </div>
+      </Container>
+    </section>
   );
 };
 

@@ -1,52 +1,57 @@
 import Team1 from "../assets/Team1.png";
 import { useState } from "react";
+import { X } from "lucide-react";
 import Contact_FormSection from "./Contact_FormSection";
+import Button from "./ui/Button";
+import Reveal from "./ui/Reveal";
 
 const Contact_HeroBanner = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
-  return (
-    <div>
-      <section className="w-full min-h-[650px] flex flex-col items-center justify-center px-4 py-16 sm:py-20 bg-[url('./assets/Team1.png')] bg-no-repeat bg-cover bg-center">
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl text-white text-center tracking-wide leading-tight">
-          Creativity Is a
-          <span className="block sm:inline bg-gradient-to-r from-[#19673B] to-emerald-700 text-transparent bg-clip-text">
-            Team Effort
-          </span>
-        </h1>
-        <p className="mt-6 sm:mt-10 text-base sm:text-lg lg:text-xl text-center text-white max-w-2xl sm:max-w-3xl lg:max-w-4xl">
-          Meet the talented creatives behind GM LAWASON STUDIOS - a dynamic team
-          of directors, editors, photographers, and sound engineers who makes
-          the magic happen.
-        </p>
-        <div className="flex justify-center mt-8 sm:mt-10">
-          <a
-            href="#"
-            className="text-white bg-gradient-to-r from-green-900 to-[#19673b] py-2 sm:py-3 px-6 sm:px-8 rounded-md text-sm sm:text-base"
-            onClick={openModal}
-          >
-            Book A session
-          </a>
-        </div>
-        {isModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center px-4">
-            <div className="bg-white rounded-2xl p-6 w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-lg relative transition duration-300 ease-in-out transform scale-95">
-              {/* Import and render your form component here */}
-              <Contact_FormSection />
 
-              <button
-                onClick={closeModal}
-                className="mt-6 px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg transition"
-              >
-                Close
-              </button>
-            </div>
+  return (
+    <section className="relative h-[70vh] min-h-[480px] bg-ink">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${Team1})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
+
+      <div className="relative h-full max-w-content mx-auto px-6 md:px-10 lg:px-16 flex flex-col items-center justify-center text-center">
+        <Reveal onView={false}>
+          <h1 className="font-display text-6xl sm:text-7xl md:text-8xl leading-[0.95] text-paper max-w-3xl">
+            Creativity is a team effort.
+          </h1>
+          <p className="mt-6 text-paper/70 max-w-2xl mx-auto leading-relaxed">
+            Meet the talented creatives behind GM Lawason Studios — a
+            dynamic team of directors, editors, photographers, and sound
+            engineers who make the magic happen.
+          </p>
+          <div className="mt-8">
+            <Button variant="primary" onClick={openModal}>
+              Book a Session
+            </Button>
           </div>
-        )}
-      </section>
-    </div>
+        </Reveal>
+      </div>
+
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 bg-ink/80 flex items-center justify-center px-4">
+          <div className="bg-paper w-full max-w-4xl max-h-[90vh] overflow-y-auto relative shadow-2xl">
+            <button
+              onClick={closeModal}
+              aria-label="Close"
+              className="absolute top-4 right-4 z-10 text-paper bg-ink/60 hover:bg-ink p-2"
+            >
+              <X size={18} />
+            </button>
+            <Contact_FormSection />
+          </div>
+        </div>
+      )}
+    </section>
   );
 };
 

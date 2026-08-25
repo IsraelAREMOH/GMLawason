@@ -6,10 +6,8 @@ const Contact = () => {
   return (
     <>
       <Contact_HeroBanner />
-      <div className="max-w-7xl mx-auto pt-10 px-6">
-        <Contact_TeamSection />
-        <Contact_FormSection />
-      </div>
+      <Contact_TeamSection />
+      <Contact_FormSection />
     </>
   );
 };
